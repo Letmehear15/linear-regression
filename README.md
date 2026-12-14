@@ -1,59 +1,59 @@
-# Линейная регрессия — мой первый проект по машинному обучению
+# Linear Regression — My First Machine Learning Project
 
-Это моя первая модель машинного обучения. Я только учусь, поэтому проект — учебный эксперимент: здесь я пробую на практике, как подготовить данные, обучить простую модель и посмотреть, насколько хорошо она предсказывает.
+This is my first machine learning model, and I am still learning. This project is a small experiment where I practice preparing data, training a simple model, and checking how well it makes predictions.
 
-## Что делает проект
+## What the project does
 
-Программа на TypeScript учится предсказывать стоимость жилья в Калифорнии:
+The TypeScript program learns to predict housing prices in California:
 
-1. Берёт примеры из `data/california_housing_train.csv`.
-2. Приводит значения к общему масштабу, чтобы модели было удобнее с ними работать.
-3. Обучает линейную регрессию: модель подбирает веса для характеристик жилья и смещение.
-4. Сохраняет получившиеся параметры в `model.json`.
-5. Проверяет модель на данных из `data/california_housing_test.csv` и выводит предсказания со средней процентной ошибкой.
+1. It reads examples from `data/california_housing_train.csv`.
+2. It scales the values so the model can work with them more easily.
+3. It trains a linear regression model by adjusting weights for the housing features and a bias.
+4. It saves the learned parameters in `model.json`.
+5. It tests the model with data from `data/california_housing_test.csv` and prints predictions and the average percentage error.
 
-Для обучения используются координаты, возраст жилья, количество комнат и жителей, доход и другие признаки из набора данных. Это простая учебная модель, а не готовый инструмент для оценки настоящей недвижимости.
+The model uses features such as location, housing age, rooms, population, and income. This is a learning project, not a tool for estimating the value of real homes.
 
-## Отчёты с метриками
+## HTML reports and metrics
 
-В корне проекта есть две HTML-страницы с отчётом по 50 предсказаниям:
+There are two HTML reports in the project root. Each shows 50 predictions:
 
-- `linear-regression-simple-ru.html` — русская версия.
-- `linear-regression-english.html` — английская версия.
+- `linear-regression-simple-ru.html` — Russian report.
+- `linear-regression-english.html` — English report.
 
-Откройте любой из этих файлов в браузере. На страницах можно сравнить фактические и предсказанные цены, посмотреть графики и распределение ошибок, отфильтровать или отсортировать результаты и скачать таблицу в CSV. В отчёте показана MAPE — средняя абсолютная процентная ошибка.
+Open either file in a web browser. The reports compare actual and predicted prices, show charts and the distribution of prediction errors, and let you filter or sort the results and download them as a CSV file. The reported metric is MAPE (Mean Absolute Percentage Error).
 
-## Как запустить
+## How to run
 
-Нужен установленный Node.js.
+You need Node.js installed.
 
 ```bash
 npm install
 npm start
 ```
 
-Запуск обучает модель заново, обновляет `model.json` и выводит результаты проверки в терминал. Поскольку начальные веса выбираются случайно, результаты могут немного отличаться при каждом запуске.
+This trains the model again, updates `model.json`, and prints the test results in the terminal. The starting weights are random, so results may vary slightly between runs.
 
-Запустить тесты:
+Run the tests:
 
 ```bash
 npm test
 ```
 
-Проверить сборку TypeScript:
+Build the TypeScript project:
 
 ```bash
 npm run build
 ```
 
-## Немного о структуре проекта
+## Project structure
 
-- `src/data/` — чтение и подготовка данных, типы данных и сохранение модели.
-- `src/train/` — цикл обучения модели.
-- `src/mathUtils/` — расчёты предсказания, ошибки и обновления параметров.
-- `src/predict/` — применение обученной модели к тестовым примерам.
-- `src/tests/` — тесты отдельных частей проекта.
-- `data/` — CSV-файлы для обучения и проверки.
-- `model.json` — сохранённые веса, смещение и границы значений для нормализации.
+- `src/data/` — reads and prepares data, defines data types, and saves the model.
+- `src/train/` — contains the model training loop.
+- `src/mathUtils/` — calculates predictions, errors, and parameter updates.
+- `src/predict/` — uses the trained model on test examples.
+- `src/tests/` — tests for parts of the project.
+- `data/` — CSV files for training and testing.
+- `model.json` — saved weights, bias, and value ranges used for scaling.
 
-Это мой учебный проект, и я постепенно разбираюсь, как работают машинное обучение и линейная регрессия.
+This is my learning project, and I am gradually figuring out how machine learning and linear regression work.
